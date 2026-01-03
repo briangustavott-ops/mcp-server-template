@@ -1,0 +1,26 @@
+{
+  "name": "Generic MCP Server",
+  "description": "A template for creating custom MCP servers",
+  "options": [
+    {
+      "flag": "--api-key <key>",
+      "description": "API key for authentication",
+      "env": "API_KEY",
+      "type": "string"
+    },
+    {
+      "flag": "--api-url <url>",
+      "description": "Base URL for API requests",
+      "env": "API_URL",
+      "default": "https://api.example.com",
+      "type": "string"
+    },
+    {
+      "flag": "--debug",
+      "description": "Enable debug mode",
+      "env": "DEBUG_MODE",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

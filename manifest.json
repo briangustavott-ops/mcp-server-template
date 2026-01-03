@@ -1,0 +1,90 @@
+{
+  "manifest_version": "0.2",
+  "name": "my-generic-mcp-server",
+  "display_name": "Generic MCP Server Template",
+  "version": "1.0.0",
+  "description": "A template for creating custom MCP servers with tools and prompts",
+  "long_description": "This is a generic template for creating Model Context Protocol (MCP) servers. It provides a clean foundation for implementing custom tools and integrations that Claude can interact with. Perfect for starting new MCP server projects.",
+  
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://your-website.com"
+  },
+  
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/your-mcp-server"
+  },
+  
+  "homepage": "https://your-website.com",
+  "documentation": "https://github.com/yourusername/your-mcp-server/blob/main/README.md",
+  "support": "https://github.com/yourusername/your-mcp-server/issues",
+  
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "API_KEY": "${user_config.API_KEY}",
+        "API_URL": "${user_config.API_URL}",
+        "DEBUG_MODE": "${user_config.DEBUG_MODE}"
+      }
+    }
+  },
+  
+  "tools_generated": true,
+  "prompts_generated": false,
+  
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "api",
+    "tools",
+    "template"
+  ],
+  
+  "license": "MIT",
+  
+  "compatibility": {
+    "claude_desktop": ">=0.11.6",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  
+  "user_config": {
+    "API_KEY": {
+      "type": "string",
+      "title": "API Key",
+      "description": "Your API key for authentication",
+      "required": false,
+      "default": "",
+      "sensitive": true
+    },
+    "API_URL": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Base URL for API requests",
+      "required": false,
+      "default": "https://api.example.com"
+    },
+    "DEBUG_MODE": {
+      "type": "boolean",
+      "title": "Enable Debug Mode",
+      "description": "Enable verbose logging for troubleshooting",
+      "required": false,
+      "default": false
+    }
+  }
+}
